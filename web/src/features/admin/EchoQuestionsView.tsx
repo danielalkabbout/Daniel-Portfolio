@@ -103,9 +103,9 @@ export function EchoQuestionsView() {
         }
       />
 
-      <div className="adm-seg" role="group" aria-label="Period">
+      <div className="adm-seg" role="tablist" aria-label="Time range">
         {RANGES.map((r) => (
-          <button key={r} type="button" aria-pressed={days === r} onClick={() => setDays(r)}>
+          <button key={r} type="button" role="tab" aria-selected={days === r} onClick={() => setDays(r)}>
             Last {r} days
           </button>
         ))}
@@ -125,7 +125,7 @@ export function EchoQuestionsView() {
         </section>
       ) : (
         <>
-          <div className="adm-vstats adm-echo-stats">
+          <div className="adm-stats adm-vstats adm-echo-stats">
             <div>
               <b>{data.total}</b>
               <span>Questions</span>
