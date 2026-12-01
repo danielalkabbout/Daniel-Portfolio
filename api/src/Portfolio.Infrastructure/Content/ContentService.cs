@@ -113,6 +113,8 @@ public class ContentService(AppDbContext db)
                 Title = s.Title,
                 Desc = s.Description,
                 Proof = s.Proof,
+                Timeline = s.Timeline,
+                Price = s.Price,
                 Visible = s.IsVisible,
             }).ToList(),
             Education = AboutOf(AboutItemType.Education),
@@ -237,6 +239,8 @@ public class ContentService(AppDbContext db)
             Title = s.Title ?? "",
             Description = s.Desc ?? "",
             Proof = s.Proof ?? "",
+            Timeline = s.Timeline ?? "",
+            Price = s.Price ?? "",
             IsVisible = s.Visible,
             SortOrder = i,
         }));

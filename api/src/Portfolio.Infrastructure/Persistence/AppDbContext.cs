@@ -19,6 +19,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     public DbSet<ContentDocument> ContentDocuments => Set<ContentDocument>();
     public DbSet<Visit> Visits => Set<Visit>();
     public DbSet<TrackedLink> TrackedLinks => Set<TrackedLink>();
+    public DbSet<EchoQuestion> EchoQuestions => Set<EchoQuestion>();
 
     protected override void OnModelCreating(ModelBuilder b)
     {
@@ -88,6 +89,8 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             e.Property(x => x.Title).HasMaxLength(100);
             e.Property(x => x.Description).HasMaxLength(500);
             e.Property(x => x.Proof).HasMaxLength(240);
+            e.Property(x => x.Timeline).HasMaxLength(60).HasDefaultValue("");
+            e.Property(x => x.Price).HasMaxLength(60).HasDefaultValue("");
         });
 
         b.Entity<AboutItem>(e =>
@@ -133,6 +136,17 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             e.HasIndex(x => x.Session);
             e.HasIndex(x => x.At);
             e.HasIndex(x => x.Ref);
+        });
+
+        b.Entity<EchoQuestion>(e =>
+        {
+            e.Property(x => x.Question).HasMaxLength(500);
+            e.Property(x => x.Answer).HasMaxLength(1000);
+            e.Property(x => x.AnsweredBy).HasMaxLength(12);
+            e.Property(x => x.Session).HasMaxLength(24);
+            e.Property(x => x.Country).HasMaxLength(2);
+            e.Property(x => x.Device).HasMaxLength(10);
+            e.HasIndex(x => x.At);
         });
 
         b.Entity<TrackedLink>(e =>

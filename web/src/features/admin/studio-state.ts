@@ -18,6 +18,7 @@ export type Tab =
   | 'overview'
   | 'requests'
   | 'visitors'
+  | 'echo'
   | 'projects'
   | 'experience'
   | 'skills'

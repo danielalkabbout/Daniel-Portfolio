@@ -95,6 +95,8 @@ public partial class SiteContentValidator : AbstractValidator<SiteContentDto>
             s.RuleFor(x => x.Title).NotEmpty().MaximumLength(100);
             s.RuleFor(x => x.Desc).NotEmpty().MaximumLength(500);
             s.RuleFor(x => x.Proof).MaximumLength(240);
+            s.RuleFor(x => x.Timeline).MaximumLength(60);
+            s.RuleFor(x => x.Price).MaximumLength(60);
         });
 
         RuleFor(x => x.Clients).NotNull().Must(l => l.Count <= 30).WithMessage("Use at most 30 clients.");

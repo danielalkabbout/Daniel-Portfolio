@@ -176,3 +176,17 @@ cookie banner, and the site's security policy already allows it.
 
 Every change in Render's environment variables restarts the API by itself. After changing a
 Pages variable, redeploy the latest build so it takes effect.
+
+### Google Search Console
+
+To show up properly when people search your name:
+
+1. Open https://search.google.com/search-console, click **Add property** and choose **URL prefix**
+   with your site address.
+2. Choose the **HTML tag** method and copy only the code inside `content="…"`.
+3. In Cloudflare Pages → your project → **Settings → Variables and secrets**, add
+   `VITE_GOOGLE_SITE_VERIFICATION` with that code (Production), then redeploy (or publish from the studio).
+4. Back in Search Console, click **Verify**, then open **Sitemaps** and submit `sitemap.xml`.
+
+The site also tells search engines who it is about (structured data with your name, role, LinkedIn and
+GitHub), so Google can connect it to your profiles.

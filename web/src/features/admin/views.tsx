@@ -929,6 +929,12 @@ function servicePreview(s: Obj) {
           <b>{String(s.title || 'Service title')}</b>
           <span>{String(s.desc || 'What you offer, in a sentence or two.')}</span>
           {s.proof ? <small>{String(s.proof)}</small> : null}
+          {s.timeline || s.price ? (
+            <span className="bt-meta">
+              {s.timeline ? <em>{String(s.timeline)}</em> : null}
+              {s.price ? <em className="price">{String(s.price)}</em> : null}
+            </span>
+          ) : null}
         </span>
       </div>
     </>
@@ -941,7 +947,19 @@ export function ServicesView() {
   const edit = (s: Service | null) =>
     open({
       title: s ? 'Edit service' : 'Add service',
-      cur: s ? clone(s) : { id: '', visual: 'generic', chip: '', title: '', desc: '', proof: '', visible: true },
+      cur: s
+        ? clone(s)
+        : {
+            id: '',
+            visual: 'generic',
+            chip: '',
+            title: '',
+            desc: '',
+            proof: '',
+            timeline: '',
+            price: '',
+            visible: true,
+          },
       preview: servicePreview,
       fields: () => [
         { kind: 'text', key: 'title', label: 'Service name', req: true, max: 100, ph: 'e.g. Data dashboards' },
@@ -953,6 +971,22 @@ export function ServicesView() {
           max: 240,
           ph: 'e.g. Delivered 12 SPFx web parts',
           help: 'A real result from your work. Keep it factual.',
+        },
+        {
+          kind: 'text',
+          key: 'timeline',
+          label: 'Typical timeline',
+          max: 60,
+          ph: 'e.g. 2 to 4 weeks',
+          help: 'Optional. Shown on the card so people know what to expect.',
+        },
+        {
+          kind: 'text',
+          key: 'price',
+          label: 'Starting price',
+          max: 60,
+          ph: 'e.g. From $300',
+          help: 'Optional. Leave empty to show no price.',
         },
         { kind: 'text', key: 'chip', label: 'Label in the request form', max: 60, ph: 'Defaults to the service name' },
         { kind: 'select', key: 'visual', label: 'Animation', choices: VISUAL_CHOICES },
@@ -1334,6 +1368,7 @@ export const TABS: [Parameters<ReturnType<typeof useStudio>['show']>[0], string,
   ['overview', 'Overview', 'overview', 'Start'],
   ['requests', 'Requests', 'requests', 'Start'],
   ['visitors', 'Visitors', 'chart', 'Start'],
+  ['echo', 'Echo questions', 'chat', 'Start'],
   ['projects', 'Projects', 'projects', 'Your work'],
   ['experience', 'Experience', 'experience', 'Your work'],
   ['skills', 'Skills', 'skills', 'Your work'],

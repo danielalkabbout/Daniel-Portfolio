@@ -37,5 +37,8 @@ public sealed record EchoTurn(string Role, string Content);
 
 public sealed record EchoResponse(string Answer);
 
+/// <summary>A question asked in Echo, sent by the site after it answers, for the studio's list.</summary>
+public sealed record EchoLogRequest(string? Question, string? Answer, string? AnsweredBy, string? Session, string? Tz);
+
 /// <summary>A proof of the current password (fresh challenge) plus the new salt and verifier made in the browser.</summary>
 public sealed record ChangePasswordRequest(string ChallengeId, string A, string M1, string Salt, string Verifier);

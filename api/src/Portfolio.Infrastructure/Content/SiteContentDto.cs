@@ -176,6 +176,10 @@ public sealed class ServiceDto
     public string Title { get; set; } = "";
     public string Desc { get; set; } = "";
     public string Proof { get; set; } = "";
+    /// <summary>Typical timeline, e.g. "2 to 4 weeks". Shown only when filled.</summary>
+    public string Timeline { get; set; } = "";
+    /// <summary>Starting price, e.g. "From $300". Shown only when filled.</summary>
+    public string Price { get; set; } = "";
     public bool Visible { get; set; } = true;
 }
 

@@ -22,12 +22,39 @@ function versionFile(): Plugin {
 
 /**
  * Search engines and link previews: fills %SITE_URL% in index.html (absolute URLs are required for
- * og:image), and writes robots.txt and a sitemap that lists every visible project.
+ * og:image), adds structured data so Google knows the site is about Daniel (and can show his name,
+ * role and profiles), adds the Google Search Console verification tag when VITE_GOOGLE_SITE_VERIFICATION
+ * is set, and writes robots.txt and a sitemap that lists every visible project.
  */
-function seo(siteUrl: string): Plugin {
+function seo(siteUrl: string, googleVerification: string): Plugin {
   return {
     name: 'seo',
-    transformIndexHtml: (html) => html.replaceAll('%SITE_URL%', siteUrl),
+    transformIndexHtml: (html) => {
+      let profile: { linkedin?: string; github?: string } = {}
+      try {
+        profile = JSON.parse(readFileSync(new URL('./src/content/fallback.json', import.meta.url), 'utf8')).profile ?? {}
+      } catch {
+        /* no snapshot: structured data without the profile links */
+      }
+      const person = {
+        '@context': 'https://schema.org',
+        '@type': 'Person',
+        name: 'Daniel Al Kabbout',
+        jobTitle: 'AI Software Engineer and Technical Lead',
+        url: `${siteUrl}/`,
+        image: `${siteUrl}/og-image.png`,
+        worksFor: { '@type': 'Organization', name: 'SoftFlow Group' },
+        address: { '@type': 'PostalAddress', addressCountry: 'LB' },
+        knowsAbout: ['AI agents', 'WhatsApp bots', 'C#', '.NET', 'React', 'Java', 'Spring Boot', 'SharePoint'],
+        sameAs: [profile.linkedin, profile.github].filter((u): u is string => typeof u === 'string' && /^https:\/\//.test(u)),
+      }
+      // "<" is escaped so nothing in the data can close the script tag.
+      const tags = [`<script type="application/ld+json">${JSON.stringify(person).replace(/</g, '\\u003c')}</script>`]
+      // Only a plain token is accepted, so the setting can't inject markup.
+      if (/^[A-Za-z0-9_-]{10,100}$/.test(googleVerification))
+        tags.push(`<meta name="google-site-verification" content="${googleVerification}" />`)
+      return html.replaceAll('%SITE_URL%', siteUrl).replace('</head>', `    ${tags.join('\n    ')}\n  </head>`)
+    },
     generateBundle() {
       let projects: string[] = []
       try {
@@ -63,7 +90,7 @@ export default defineConfig(({ mode }) => {
   const proxy = api ? { '/api': { target: api, changeOrigin: true } } : undefined
   const siteUrl = (env.VITE_SITE_URL || 'https://danielalkabbout.pages.dev').replace(/\/$/, '')
   return {
-    plugins: [react(), versionFile(), seo(siteUrl)],
+    plugins: [react(), versionFile(), seo(siteUrl, (env.VITE_GOOGLE_SITE_VERIFICATION || '').trim())],
     server: { proxy },
     preview: { proxy },
     build: {

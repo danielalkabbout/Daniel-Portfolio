@@ -215,6 +215,29 @@ public class ApiTests(ApiFactory factory)
     }
 
     [SkippableFact]
+    public async Task Echo_questions_are_saved_and_only_the_studio_can_read_them()
+    {
+        Skip.IfNot(factory.Enabled, "TEST_DB is not set");
+        var visitor = factory.CreateClient();
+        visitor.DefaultRequestHeaders.Add("X-Requested-With", "fetch");
+        visitor.DefaultRequestHeaders.UserAgent.ParseAdd("Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Mobile/15E148 Safari/604.1");
+        var session = Convert.ToHexStringLower(System.Security.Cryptography.RandomNumberGenerator.GetBytes(8));
+        var q = "Can he build an app for my clinic " + session;
+        await visitor.PostAsJsonAsync("/api/echo/log", new { question = q, answer = "Yes, he builds booking bots.", answeredBy = "ai", session, tz = "Asia/Beirut" });
+        await visitor.PostAsJsonAsync("/api/echo/log", new { question = q, answer = "Again.", answeredBy = "nonsense", session, tz = "Asia/Beirut" });
+        await visitor.PostAsJsonAsync("/api/echo/log", new { question = "   ", session });
+
+        Assert.Equal(HttpStatusCode.Unauthorized, (await factory.CreateClient().GetAsync("/api/admin/echo/questions")).StatusCode);
+        var list = await (await AdminClientAsync()).GetFromJsonAsync<JsonElement>("/api/admin/echo/questions?days=1", Json);
+        var mine = list.GetProperty("items").EnumerateArray().Where(x => x.GetProperty("question").GetString() == q).ToList();
+        Assert.Equal(2, mine.Count);
+        Assert.All(mine, x => Assert.Equal("LB", x.GetProperty("country").GetString()));
+        Assert.Contains(mine, x => x.GetProperty("answeredBy").GetString() == "ai");
+        Assert.Contains(mine, x => x.GetProperty("answeredBy").GetString() == "rules");
+        Assert.Contains(list.GetProperty("top").EnumerateArray(), t => t.GetProperty("question").GetString() == q && t.GetProperty("n").GetInt32() == 2);
+    }
+
+    [SkippableFact]
     public async Task Personal_links_show_who_opened_the_site()
     {
         Skip.IfNot(factory.Enabled, "TEST_DB is not set");
