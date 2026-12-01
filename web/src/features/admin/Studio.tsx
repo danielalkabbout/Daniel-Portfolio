@@ -13,6 +13,7 @@ import { AccountView } from './AccountView';
 import { CvView } from './CvView';
 import { PagesView } from './PagesView';
 import { useVisitorsToday, VisitorsView } from './VisitorsView';
+import { EchoQuestionsView } from './EchoQuestionsView';
 import { withDefaults } from '../../content/defaults';
 import { Ic, useUi } from './ui';
 import { changedSections, clone, LABEL, StudioCtx, type DrawerSpec, type StudioApi, type Tab } from './studio-state';
@@ -241,6 +242,7 @@ export function Studio({ initial: raw }: { initial: SiteContent }) {
     overview: () => <OverviewView newRequests={newCount} />,
     requests: RequestsView,
     visitors: VisitorsView,
+    echo: EchoQuestionsView,
     projects: ProjectsView,
     experience: ExperienceView,
     skills: SkillsView,

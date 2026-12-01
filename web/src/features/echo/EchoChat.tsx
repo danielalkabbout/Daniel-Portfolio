@@ -4,6 +4,7 @@ import avatar from '../../assets/echo-avatar.jpg';
 import { api, API_ENABLED } from '../../api/client';
 import { useSite } from '../../api/content';
 import { escapeHtml, finePointer, htmlToText, reduceMotion } from '../../lib/env';
+import { logEchoQuestion } from '../../lib/track';
 import { EchoEngine, GREETING, START_CHIPS, type EchoAnswer } from './engine';
 
 interface Msg {
@@ -152,6 +153,7 @@ export function EchoChat() {
     }
     if (my !== run.current) return;
     remove(typingId);
+    logEchoQuestion(q, plain ?? htmlToText(res.a), fromChip ? 'suggestion' : plain ? 'ai' : 'rules');
     await reply(res, q, my, plain);
   }
 

@@ -56,6 +56,9 @@ export const serviceSchema = z.object({
   title: z.string(),
   desc: z.string(),
   proof: z.string().default(''),
+  /** Typical timeline and starting price, shown on the card only when filled. */
+  timeline: z.string().default(''),
+  price: z.string().default(''),
   visible: z.boolean().default(true),
 });
 

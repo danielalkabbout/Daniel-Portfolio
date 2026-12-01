@@ -107,6 +107,26 @@ function send(kind: Kind, path: string, extra: { seconds?: number; leaving?: boo
   }).catch(() => {});
 }
 
+/**
+ * Saves a question asked in Echo and its answer, for the studio's Echo questions list. Skipped exactly
+ * like visits: your own devices, previews, the studio, browsers that ask not to be tracked, and bots.
+ */
+export function logEchoQuestion(question: string, answer: string, answeredBy: 'rules' | 'ai' | 'suggestion') {
+  if (!counted(window.location.pathname)) return;
+  api('/api/echo/log', {
+    method: 'POST',
+    body: {
+      question: question.slice(0, 500),
+      answer: answer.replace(/\s+/g, ' ').trim().slice(0, 1000),
+      answeredBy,
+      session: landing.session,
+      tz: timeZone,
+    },
+    timeoutMs: 8000,
+    keepalive: true,
+  }).catch(() => {});
+}
+
 export function track(kind: 'view' | 'cv', path = window.location.pathname) {
   send(kind, path);
 }

@@ -4,7 +4,7 @@ import { Page } from '../components/Page';
 import { useSite } from '../api/content';
 import { api, API_ENABLED, ApiError } from '../api/client';
 import { clamp01, reduceMotion, smooth } from '../lib/env';
-import { ArrowRight, ChatIcon, LinkedInIcon, MailIcon, SERVICE_VISUALS, visualKey } from '../lib/icons';
+import { ArrowRight, ChatIcon, ClockIcon, LinkedInIcon, MailIcon, SERVICE_VISUALS, visualKey } from '../lib/icons';
 import { Turnstile, TURNSTILE_SITE_KEY } from '../features/services/Turnstile';
 import me from '../assets/daniel-small.jpg';
 import { pageText } from '../content/defaults';
@@ -152,6 +152,10 @@ export default function ServicesPage() {
     }
   }
 
+  /** A free 15-minute call, booked over WhatsApp with the message already written. */
+  const callLink = `https://wa.me/${p.whatsapp}?text=${encodeURIComponent(
+    "Hi Daniel, I'd like to book a free 15-minute call about a project.",
+  )}`;
   const waText = encodeURIComponent(`Hi Daniel, I'd like to request: ${picked.join(', ')}. ${form.message.trim()}`);
   const done = sent !== null;
 
@@ -186,8 +190,8 @@ export default function ServicesPage() {
             >
               Start a request
             </a>
-            <a className="btn" href={`https://wa.me/${p.whatsapp}`} target="_blank" rel="noopener">
-              Chat on WhatsApp
+            <a className="btn" href={callLink} target="_blank" rel="noopener">
+              Book a free 15-min call
             </a>
           </div>
         </div>
@@ -218,12 +222,33 @@ export default function ServicesPage() {
                     <b>{s.title}</b>
                     <span>{s.desc}</span>
                     {s.proof && <small>{s.proof}</small>}
+                    {(s.timeline || s.price) && (
+                      <span className="bt-meta">
+                        {s.timeline && (
+                          <em>
+                            <ClockIcon />
+                            {s.timeline}
+                          </em>
+                        )}
+                        {s.price && <em className="price">{s.price}</em>}
+                      </span>
+                    )}
                   </span>
                 </button>
               );
             })}
           </div>
           <p className="bento-hint">Tap any card to add it to your request.</p>
+          <div className="svc-call">
+            <div>
+              <b>Not sure what you need?</b>
+              <span>Book a free 15-minute call. Tell me the idea and I'll tell you what it takes, honestly.</span>
+            </div>
+            <a className="btn primary" href={callLink} target="_blank" rel="noopener">
+              <ChatIcon />
+              Book a free call
+            </a>
+          </div>
         </div>
       </section>
 

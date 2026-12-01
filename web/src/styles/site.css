@@ -10783,6 +10783,170 @@ main {
   font-variant-numeric: tabular-nums;
 }
 
+/* ---------- services: timeline, price and free call ---------- */
+.bt-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+}
+.bt-meta em {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-style: normal;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--sky) 12%, transparent);
+  color: var(--sky);
+}
+.bt-meta em.price {
+  background: color-mix(in srgb, var(--mint) 14%, transparent);
+  color: var(--mint);
+}
+.bt-meta svg {
+  width: 13px;
+  height: 13px;
+}
+.svc-call {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  flex-wrap: wrap;
+  margin-top: 1.6rem;
+  padding: 1.2rem 1.4rem;
+  border-radius: 18px;
+  border: 1px solid color-mix(in srgb, var(--mint) 35%, var(--line));
+  background: linear-gradient(120deg, color-mix(in srgb, var(--mint) 9%, var(--surface)), var(--surface));
+}
+.svc-call > div {
+  display: grid;
+  gap: 0.25rem;
+  max-width: 60ch;
+}
+.svc-call b {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 1.15rem;
+}
+.svc-call span {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.svc-call .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.svc-call .btn svg {
+  width: 18px;
+  height: 18px;
+}
+@media (max-width: 600px) {
+  .svc-call .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ---------- studio: Echo questions ---------- */
+.adm-echo-stats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@media (max-width: 900px) {
+  .adm-echo-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.adm-echo-top,
+.adm-echo-list {
+  margin-top: 1.2rem;
+}
+.adm-echo-top ol {
+  list-style: none;
+  margin: 0.7rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+.adm-echo-top li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.adm-echo-top li b {
+  color: var(--sky);
+  font-variant-numeric: tabular-nums;
+}
+.adm-echo-list ul {
+  list-style: none;
+  margin: 0.8rem 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+.adm-echo-list li {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg2);
+}
+.adm-echo-list li > button {
+  all: unset;
+  box-sizing: border-box;
+  display: grid;
+  gap: 0.3rem;
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  cursor: pointer;
+}
+.adm-echo-list li > button:focus-visible {
+  outline: 2px solid var(--sky);
+  outline-offset: 2px;
+  border-radius: 12px;
+}
+.adm-echo-q {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.adm-echo-list small {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+.adm-echo-by {
+  display: inline-block;
+  font-weight: 700;
+  padding: 0.05rem 0.45rem;
+  border-radius: 6px;
+  color: var(--mint);
+  background: color-mix(in srgb, var(--mint) 14%, transparent);
+}
+.adm-echo-by.ai {
+  color: var(--sky);
+  background: color-mix(in srgb, var(--sky) 14%, transparent);
+}
+.adm-echo-by.suggestion {
+  color: var(--muted);
+  background: color-mix(in srgb, var(--muted) 14%, transparent);
+}
+.adm-echo-a {
+  margin: 0;
+  padding: 0 0.9rem 0.8rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.adm-echo-a b {
+  color: var(--ink);
+}
+.adm-echo-empty {
+  margin-top: 1rem;
+}
+
 /* ---------- studio: Echo AI test ---------- */
 .adm-echotest {
   display: flex;
